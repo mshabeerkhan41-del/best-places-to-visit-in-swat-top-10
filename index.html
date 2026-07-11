@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Swat Valley - Top 10 Destinations</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Playfair Display for headers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght=0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom styling & configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        accent: {
+                            gold: '#D4AF37',
+                            goldHover: '#C5A028',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #15803d;
+            border-radius: 10px;
+        }
+        .blur-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header/Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 blur-backdrop border-b border-stone-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToTop()">
+                <div class="bg-emerald-800 text-white p-2.5 rounded-xl shadow-md shadow-emerald-900/20">
+                    <i class="fa-solid fa-mountain-sun text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-extrabold tracking-tight text-emerald-900">Swat<span class="text-emerald-600">Explore</span></span>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-500 font-semibold">Switzerland of the East (Shabeer)</p>
+                </div>
+            </div>
+            
+            <!-- Quick stats and shortlists widget indicator -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleShortlistModal()" class="relative flex items-center space-x-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-4 py-2.5 rounded-xl transition duration-200 border border-emerald-200/50 group">
+                    <i class="fa-solid fa-route text-emerald-700 group-hover:scale-110 transition duration-200"></i>
+                    <span class="font-medium text-sm hidden sm:inline">My Itinerary</span>
+                    <span id="shortlist-count" class="bg-emerald-700 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Video/Image Pattern -->
+    <section class="relative bg-emerald-950 text-white py-24 sm:py-32 overflow-hidden">
+        <!-- Overlay gradients -->
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-950/85 to-transparent z-10"></div>
+        <div class="absolute inset-0 bg-radial-at-t from-transparent via-emerald-950/40 to-emerald-950 z-10"></div>
+        
+        <!-- Hero Background Image - Breathtaking empty forest/valley landscape (No people) -->
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=80" 
+             alt="Swat Valley Landscape" 
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-40 scale-105 motion-safe:animate-[pulse_12s_ease-in-out_infinite]"
+             onerror="this.src='https://placehold.co/1920x1080/064e3b/ffffff?text=Swat+Valley+Nature'" />
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-20">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-800 text-emerald-100 mb-6 border border-emerald-600/30 shadow-inner">
+                    <i class="fa-solid fa-sparkles mr-2 text-yellow-400"></i> Pakistan's Crowning Jewel
+                </span>
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none mb-6">
+                    Discover the <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-200 to-emerald-400">Paradise</span> of Swat Valley
+                </h1>
+                <p class="text-lg sm:text-xl text-emerald-100/90 leading-relaxed mb-8 max-w-2xl font-light">
+                    Sylvan forests, majestic alpine lakes, pristine rushing rivers, and snow-draped peak vistas. Explore our expertly curated, interactive guide to the 10 most breathtaking spots in the valley.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#destinations" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition duration-200 shadow-lg shadow-emerald-950/50 hover:shadow-emerald-500/20">
+                        <i class="fa-solid fa-map-location-dot mr-2.5"></i> Explore Top 10 Places
+                    </a>
+                    <button onclick="scrollToShortlist()" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium border border-white/10 transition duration-200 backdrop-blur-sm">
+                        <i class="fa-solid fa-compass mr-2.5 text-emerald-400"></i> Plan Trip Itinerary
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <main id="destinations" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- Interactive Toolbar: Search & Category Filter -->
+        <div class="bg-white rounded-2xl shadow-xl shadow-stone-200/50 border border-stone-200/60 p-6 mb-12">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <!-- Header text for Section -->
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Selected Top 10 Wonders</h2>
+                    <p class="text-stone-500 text-sm mt-1">Filter by scenery style or search directly for your ideal sanctuary</p>
+                </div>
+                
+                <!-- Search and Filter controls -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto">
+                    <!-- Search input -->
+                    <div class="relative flex-grow sm:w-64">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-stone-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="search-input" onkeyup="filterPlaces()" placeholder="Search destinations..." 
+                               class="w-full pl-10 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition duration-200 text-stone-800 placeholder-stone-400">
+                    </div>
+                    
+                    <!-- Dropdown categories -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-stone-400">
+                            <i class="fa-solid fa-sliders"></i>
+                        </span>
+                        <select id="category-filter" onchange="filterPlaces()" 
+                                class="appearance-none w-full pl-10 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition duration-200 text-stone-800 font-medium cursor-pointer">
+                            <option value="all">All Category Landscapes</option>
+                            <option value="lakes">Alpine Lakes</option>
+                            <option value="forests">Forests & Valleys</option>
+                            <option value="adventure">Adventure & Peaks</option>
+                            <option value="heritage">Heritage & History</option>
+                        </select>
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-stone-400">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Destination Grid: Symmetrically arranged squares in Rows & Columns -->
+        <div id="places-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+            <!-- Dynamic place cards will be injected here via JavaScript -->
+        </div>
+
+        <!-- Dynamic No Results feedback -->
+        <div id="no-results" class="hidden flex-col items-center justify-center py-20 text-center">
+            <div class="bg-stone-100 text-stone-400 p-6 rounded-full mb-4">
+                <i class="fa-solid fa-map-location-dot text-4xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-stone-700">No Destinations Found</h3>
+            <p class="text-stone-500 text-sm mt-1 max-w-md">We couldn't match your search criteria. Try filtering by another category or clearing your search term.</p>
+            <button onclick="resetFilters()" class="mt-4 text-emerald-700 font-semibold hover:underline text-sm">Reset filters & view all</button>
+        </div>
+    </main>
+
+    <!-- Itinerary Planning Section -->
+    <section id="itinerary-section" class="bg-gradient-to-b from-stone-100 to-emerald-50/50 py-16 border-t border-stone-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:flex lg:items-center lg:justify-between gap-12 mb-10">
+                <div class="max-w-2xl">
+                    <h2 class="font-serif text-3xl font-extrabold text-stone-900 tracking-tight">
+                        Create Your Swat Dream Adventure
+                    </h2>
+                    <p class="text-stone-600 mt-2">
+                        Add destination highlights to your itinerary by clicking <i class="fa-solid fa-heart text-rose-500 mx-1"></i> on the location cards. Download or copy your list when ready to travel.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Shortlist Board -->
+            <div class="bg-white rounded-2xl shadow-xl shadow-stone-200/50 border border-stone-200/60 p-6 sm:p-8">
+                <div id="empty-itinerary" class="text-center py-10">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 mb-4 shadow-inner">
+                        <i class="fa-solid fa-map-pin text-2xl"></i>
+                    </div>
+                    <p class="text-stone-600 font-medium">Your itinerary is currently empty.</p>
+                    <p class="text-stone-400 text-xs mt-1">Browse the destinations above and add your favorite sights!</p>
+                </div>
+
+                <div id="itinerary-content" class="hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="itinerary-list">
+                        <!-- Shortlisted items injected here -->
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-sm text-stone-500">
+                            Total curated stops: <span id="itinerary-stops-count" class="font-bold text-emerald-800">0</span>
+                        </p>
+                        <div class="flex flex-wrap gap-3 w-full sm:w-auto justify-end">
+                            <button onclick="clearItinerary()" class="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 text-sm font-medium hover:bg-stone-50 transition duration-200 w-full sm:w-auto">
+                                Clear All Sights
+                            </button>
+                            <button onclick="copyItinerary()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium transition duration-200 shadow-md shadow-emerald-900/10 w-full sm:w-auto flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-copy"></i> Copy Itinerary Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Modal Box (Overlaid details drawer) -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-stone-950/80 transition-opacity backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <!-- Modal Wrapper -->
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6 text-center z-10 relative">
+            <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-4xl border border-white/20">
+                
+                <!-- Close Button inside Modal -->
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-30 bg-black/50 hover:bg-black/75 text-white p-2.5 rounded-full transition duration-150 backdrop-blur-sm shadow-md" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <!-- Modal Image Showcase with Gradient -->
+                <div class="relative h-64 sm:h-96 w-full bg-stone-100">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/30 to-black/10"></div>
+                    
+                    <!-- Quick Specs overlay -->
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase bg-emerald-600 tracking-wider">Category</span>
+                            <span id="modal-time" class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase bg-stone-800/80 backdrop-blur-sm tracking-wider"><i class="fa-regular fa-clock mr-1"></i> 2h from Mingora</span>
+                        </div>
+                        <h2 id="modal-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">Place Name</h2>
+                    </div>
+                </div>
+
+                <!-- Modal Grid Content -->
+                <div class="p-6 sm:p-8 bg-white">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Left Main Panel (Detailed descriptions & characteristics) -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Quick Intro paragraph -->
+                            <div>
+                                <h3 class="text-sm font-bold text-stone-400 uppercase tracking-wider mb-2">Overview</h3>
+                                <p id="modal-description" class="text-stone-700 leading-relaxed text-base sm:text-lg font-light">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                </p>
+                            </div>
+
+                            <!-- Tabs/Sections of specifics -->
+                            <div class="border-t border-stone-100 pt-6 space-y-5">
+                                <!-- Path and Accessibility from Road -->
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0 bg-amber-50 text-amber-700 p-3 rounded-xl mt-0.5 border border-amber-100">
+                                        <i class="fa-solid fa-road text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-950 text-sm">Road Connection & Accessibility</h4>
+                                        <p id="modal-road" class="text-stone-600 text-sm mt-1 leading-relaxed">
+                                            How to reach here, terrain status, vehicle recommendations, and road conditions.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Forests & Natural Beauty -->
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0 bg-emerald-50 text-emerald-800 p-3 rounded-xl mt-0.5 border border-emerald-100">
+                                        <i class="fa-solid fa-tree text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-950 text-sm">Natural Beauty, Lakes & Forests</h4>
+                                        <p id="modal-beauty" class="text-stone-600 text-sm mt-1 leading-relaxed">
+                                            Description of the local environmental aesthetics, flora, waters, alpine features, and panoramic scenery.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Geographic/Location coordinates -->
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0 bg-blue-50 text-blue-700 p-3 rounded-xl mt-0.5 border border-blue-100">
+                                        <i class="fa-solid fa-location-dot text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-950 text-sm">Exact Location & Coordinates</h4>
+                                        <p id="modal-location" class="text-stone-600 text-sm mt-1 leading-relaxed">
+                                            Geographic context, altitude, distance metrics from central Mingora hub.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sidebar Panel (Action panel & fast stats) -->
+                        <div class="space-y-6 lg:border-l lg:border-stone-100 lg:pl-8">
+                            <div>
+                                <h3 class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-3">Travel Intelligence</h3>
+                                <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200/60 space-y-4 text-sm">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-stone-500">Altitude</span>
+                                        <span id="stat-altitude" class="font-semibold text-stone-800">7,200 ft</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-stone-500">Best Season</span>
+                                        <span id="stat-season" class="font-semibold text-emerald-800">May - Oct</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-stone-500">Vehicle Type</span>
+                                        <span id="stat-vehicle" class="font-semibold text-stone-800">4x4 Jeep / Car</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-stone-500">Hiking / Walk</span>
+                                        <span id="stat-hike" class="font-semibold text-stone-800">None</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action button inside Modal -->
+                            <div class="space-y-3">
+                                <button id="modal-add-btn" class="w-full py-3.5 px-4 rounded-xl text-white font-semibold flex items-center justify-center gap-2 transition duration-200 shadow-md">
+                                    <!-- Dynamic text and color state handled dynamically -->
+                                </button>
+                                <p class="text-[11px] text-center text-stone-400">Add to your custom itinerary to track all planned stops in one clean format.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast popup alert instead of window.alert -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-stone-900 text-white py-3 px-5 rounded-2xl shadow-2xl flex items-center gap-3 border border-stone-800 text-sm font-medium">
+        <span id="toast-icon-bg" class="w-6 h-6 rounded-full flex items-center justify-center bg-emerald-600 text-white text-xs">
+            <i class="fa-solid fa-check"></i>
+        </span>
+        <span id="toast-message">Destination action completed!</span>
+    </div>
+
+    <!-- Footer / Creator attribution -->
+    <footer class="bg-stone-950 text-stone-400 py-12 border-t border-stone-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="font-serif text-xl font-extrabold tracking-tight text-white">Swat<span class="text-emerald-500">Explore</span></span>
+                    <p class="text-xs text-stone-500 mt-1">Sustainably exploring and documenting Swat's natural treasures.</p>
+                </div>
+                <div class="flex items-center space-x-6 text-sm">
+                    <a href="#" class="hover:text-emerald-400 transition">About Swat</a>
+                    <a href="https://tourism.kp.gov.pk" target="_blank" class="hover:text-emerald-400 transition">KPK Tourism</a>
+                    <a href="#destinations" class="hover:text-emerald-400 transition">Explore All Sights</a>
+                </div>
+            </div>
+            <div class="border-t border-stone-800/80 mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; 2026 SwatExplore. Crafted to discover the unmatched brilliance of Khyber Pakhtunkhwa, Pakistan.</p>
+                <p>Designed beautifully using Tailwind CSS & JS.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Swat top 10 places dataset with rich drone, lake, valley, and peak imagery (Completely empty of people)
+        const swatDestinations = [
+            {
+                id: 1,
+                name: "Kalam Valley",
+                category: "forests",
+                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+                tagline: "The Majestic Gateway and Forest Heart",
+                distance: "99 km from Mingora",
+                altitude: "6,600 feet (2,012 m)",
+                bestSeason: "April - October",
+                vehicleType: "Standard Car / Saloon",
+                hiking: "Short optional walking tracks",
+                description: "Kalam is the beating heart of Swat Valley. It is an expansive river valley surrounded by mighty pine-draped peaks, where the rivers of Gabral and Ushu merge to form the majestic Swat River. Kalam acts as a scenic hub and basecamp for travelers heading deeper into the high-altitude wilderness.",
+                road: "Highly accessible via the fully reconstructed paved Kalam Highway. The route winds through beautiful riverside landscapes and cliffs, taking around 3.5 hours from Mingora on smoothly carpeted asphalt.",
+                beauty: "Boasts colossal deodar forests, soaring snow-capped mountains, icy gushing rivers, and brilliant wildflower meadows that burst with fragrance during midsummer.",
+                location: "Located at the northern terminus of the upper Swat Valley road, roughly 100 kilometers upstream from the capital hub of Mingora."
+            },
+            {
+                id: 2,
+                name: "Malam Jabba",
+                category: "adventure",
+                image: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?auto=format&fit=crop&w=800&q=80",
+                tagline: "The premier alpine ski and chairlift resort",
+                distance: "40 km from Mingora",
+                altitude: "9,200 feet (2,804 m)",
+                bestSeason: "Year-Round (Winter for Skiing)",
+                vehicleType: "Any standard vehicle",
+                hiking: "Minimal (Scenic hill pathways)",
+                description: "Malam Jabba is Pakistan's only fully developed ski resort. Famous for its pine groves, lush rolling green meadows, and high-quality winter snow slopes, the resort is a primary adventure getaway featuring modern ziplines, dual chairlifts, and majestic panoramic views of the Hindu Kush mountains.",
+                road: "An outstanding, fully-carpeted mountain highway winding up through beautiful terraces. Easily navigable by all types of compact cars, minibuses, and sedans. Fully operational during winter with snow clearance.",
+                beauty: "Thick evergreen pine tree canopies, sweeping snowy ridges in winter, and cool mist-shrouded green meadows during monsoon and summer months. Features incredible bird's-eye valley viewpoints.",
+                location: "Situated high up in the Karakar mountain range, just a 1.5-hour drive northeast from Mingora."
+            },
+            {
+                id: 3,
+                name: "Mahodand Lake",
+                category: "lakes",
+                image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
+                tagline: "The Lake of Fish and Wildflower Meadows",
+                distance: "35 km from Kalam",
+                altitude: "9,400 feet (2,865 m)",
+                bestSeason: "May - September",
+                vehicleType: "High clearance / 4x4 Jeep only",
+                hiking: "Flat leisure walk on lake banks",
+                description: "Mahodand Lake is an internationally famous alpine gem nestled in the upper Ushu Valley. Flanked by high vertical stone cliffs and glacial waterfalls, the lake is incredibly rich with wild trout and is famous for its beautiful wooden boats, horse-riding paths, and vibrant alpine pastures.",
+                road: "Requires a 4x4 Jeep or high-clearance SUV. The unpaved dirt track starts from Kalam, twisting through dense woods and over dynamic glacial streams. The rough but scenic journey takes about 2 hours.",
+                beauty: "A serene turquoise alpine lake fed directly by glaciers. It is surrounded by lush green grassy meadows, fields of pink wildflowers, cascading water chutes, and towering pine trees.",
+                location: "Located in the remote Hindu Kush range, deep into the northern extension of the Ushu Valley, far beyond Kalam."
+            },
+            {
+                id: 4,
+                name: "Bahrain",
+                category: "heritage",
+                image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
+                tagline: "The Lively Riverside Confluence Hub",
+                distance: "58 km from Mingora",
+                altitude: "4,600 feet (1,400 m)",
+                bestSeason: "Year-Round",
+                vehicleType: "Any standard vehicle",
+                hiking: "Short walks to waterfalls",
+                description: "Bahrain is a bustling mountain riverside town. The town gets its name ('Two Rivers') from the spectacular, roaring confluence of the Daral River and the Swat River. Bahrain is world-famous for its local woodwork, handwoven handicrafts, bustling street food stalls, and the crisp spray of mountain rivers.",
+                road: "Located right along the main Kalam highway. The entire highway is perfectly paved and allows smooth passage for all transport types, taking around 1.5 hours from Mingora.",
+                beauty: "Features raging river rapid views, lush terraced gardens, and the powerful atmosphere of rivers flowing directly beneath woodcrafted suspension bridges and cozy hotels.",
+                location: "Positioned midway between Mingora and Kalam along the primary, deep Swat river gorge."
+            },
+            {
+                id: 5,
+                name: "Swat Museum",
+                category: "heritage",
+                image: "https://upload.wikimedia.org/wikipedia/commons/2/25/Swat_Museum_in_Mingora_city.jpg",
+                tagline: "The Treasury of Gandhara Civilization",
+                distance: "2 km from Mingora",
+                altitude: "3,200 feet (975 m)",
+                bestSeason: "Year-Round",
+                vehicleType: "Any standard vehicle",
+                hiking: "None (Indoor Exploration)",
+                description: "Swat Museum in Saidu Sharif houses an incredible collection of over 7,000 artifacts from the ancient Gandhara civilization. It is a living treasury of history, showcasing beautiful Buddhist sculptures, ancient coins, pottery, and delicate jewelry that connect visitors to the valley's glorious past.",
+                road: "Located on the main road connecting Mingora and Saidu Sharif. Very easy to reach by any local transport, car, or even on foot from central Mingora.",
+                beauty: "A beautifully designed cultural hub holding the rich heritage of the region, surrounded by the bustling yet historical ambiance of Saidu Sharif.",
+                location: "Saidu Sharif, just south of Mingora city center."
+            },
+            {
+                id: 6,
+                name: "Miandam",
+                category: "forests",
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+                tagline: "An Untouched Sanctuary of Quiet Orchards",
+                distance: "55 km from Mingora",
+                altitude: "5,900 feet (1,800 m)",
+                bestSeason: "March - October",
+                vehicleType: "Any standard vehicle",
+                hiking: "Excellent network of hiking tracks",
+                description: "Miandam is a wonderfully peaceful, untouched hill station known for its incredibly crisp, clean air and quiet atmosphere. Surrounded by mountain streams, terraced crop fields, and family fruit orchards (famous for red apples and peaches), it offers an authentic, slow-paced experience of Swat's local culture.",
+                road: "Accessible via a paved road branching off the main Kalam Highway at Khwazakhela. The uphill climb is safe, well-paved, and highly picturesque, navigable by any car.",
+                beauty: "Terraced mountain farming fields, wild streams, sprawling fruit orchards, and dense forests of cedar, oak, and pine that stay cool even in peak summer.",
+                location: "Positioned in a side valley east of the main Swat River, approximately 1 hour and 15 minutes away from Mingora."
+            },
+            {
+                id: 7,
+                name: "Ushu Forest",
+                category: "forests",
+                image: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
+                tagline: "The Magical Canopy of Deodar Pine Giants",
+                distance: "8 km from Kalam",
+                altitude: "7,500 feet (2,286 m)",
+                bestSeason: "Year-Round",
+                vehicleType: "Any vehicle (Slow driving recommended)",
+                hiking: "Easy flat walking within pine trails",
+                description: "Ushu Forest is a vast, dense deodar forest that seems straight out of a fairy tale. Its giant, ancient pine trees are packed so tightly together that they create a beautiful natural canopy, blocking out direct sunlight and keeping the forest floor cool, misty, and blanketed with pine cones and green moss.",
+                road: "Located on the flat path leading from Kalam toward Mahodand Lake. The dirt track is mostly flat and can be reached via a standard car driven slowly, or very easily by any SUV.",
+                beauty: "Towering ancient deodar conifers, mystical early morning mountain fog, winding dirt tracks, and immediate access to views of the snow-clad Mount Falaksar (highest peak in Swat).",
+                location: "Situated just north of Kalam town, on the main road route leading deeper into the Ushu Valley."
+            },
+            {
+                id: 8,
+                name: "Kundol Lake",
+                category: "lakes",
+                image: "https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=800&q=80",
+                tagline: "The Untamed Glacial Wilderness Alpine Lake",
+                distance: "25 km (Road) + 3 hrs (Trek) from Kalam",
+                altitude: "9,950 feet (3,033 m)",
+                bestSeason: "June - September",
+                vehicleType: "4x4 Jeep to trailhead, then trekking",
+                hiking: "Moderate to Challenging trek (3-4 hours)",
+                description: "Kundol Lake is a gorgeous, isolated high-altitude lake hidden inside the Ladu Valley. Renowned for its wild, pristine state and stunning turquoise color, the lake requires an adventurous trek from the road head, making it highly favored by hikers, backpackers, and campers seeking untouched nature.",
+                road: "Travelers take a 4x4 Jeep from Kalam up to Ladu valley (approx. 1.5 hours), then disembark to walk up a breathtaking, steep mountain trek alongside a glacial stream.",
+                beauty: "Stunning turquoise glacial meltwaters, raw vertical rocky cliffs, floating ice chunks in early summer, and towering snow-capped peaks reflecting perfectly off the silent lake surface.",
+                location: "Tucked deep within the remote northern mountains, west of the Kalam and Utror Valley regions."
+            },
+            {
+                id: 9,
+                name: "Swat Zoo",
+                category: "adventure",
+                image: "https://images.unsplash.com/photo-1484406593171-fd1161204c08?auto=format&fit=crop&w=800&q=80",
+                tagline: "The Family Wildlife & Nature Park",
+                distance: "15 km from Mingora",
+                altitude: "3,300 feet (1,005 m)",
+                bestSeason: "Year-Round",
+                vehicleType: "Any standard vehicle",
+                hiking: "Easy walking paths",
+                description: "Swat Zoo (Township Zoo) is an emerging family attraction featuring various local and exotic wildlife. It provides a fun, relaxed environment for children and families to observe animals while enjoying the surrounding natural beauty of the valley.",
+                road: "Accessible via a fully paved road leading to the Swat Township area. A smooth 30-minute drive from Mingora city center.",
+                beauty: "Features beautifully maintained animal enclosures set against the backdrop of the lush green Swat mountains.",
+                location: "Swat Township, Kanju area, across the river from Mingora."
+            },
+            {
+                id: 10,
+                name: "Boyun Meadow",
+                category: "forests",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+                tagline: "The Magnificent Meadow in the Clouds",
+                distance: "5 km from Kalam",
+                altitude: "8,500 feet (2,590 m)",
+                bestSeason: "May - October",
+                vehicleType: "4x4 Jeep or high-clearance SUV",
+                hiking: "Short steep climb or leisurely meadow walk",
+                description: "Boyun (also called Boyun Meadow or 'Green Top') is a breathtaking, elevated highland pasture located directly above Kalam Valley. It offers an incredible 360-degree bird's-eye view of Kalam. Visitors can explore traditional old wooden village houses, watch sheep graze on the vibrant green grass, and experience a level of peace that feels completely removed from the world.",
+                road: "Requires a steep, winding 25-minute drive from Kalam via 4x4 Jeep or high-clearance SUV. The unpaved zig-zag track rises quickly up the side of the mountain.",
+                beauty: "Massive rolling emerald meadows, spectacular aerial views of Kalam town far below, and dramatic viewpoints of the towering snow peaks of the Hindu Kush range.",
+                location: "Situated on a high plateau rising directly behind and above the north-western cliffs of Kalam town."
+            }
+        ];
+
+        let itinerary = [];
+
+        // Load itinerary from localStorage if available
+        if (localStorage.getItem('swat_itinerary')) {
+            try {
+                itinerary = JSON.parse(localStorage.getItem('swat_itinerary'));
+            } catch (e) {
+                itinerary = [];
+            }
+        }
+
+        // Render the Grid of 10 destinations in symmetric squares
+        function renderPlaces(data) {
+            const grid = document.getElementById('places-grid');
+            const noResults = document.getElementById('no-results');
+            
+            grid.innerHTML = '';
+            
+            if (data.length === 0) {
+                grid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                noResults.classList.add('flex');
+                return;
+            } else {
+                grid.classList.remove('hidden');
+                noResults.classList.add('hidden');
+                noResults.classList.remove('flex');
+            }
+
+            data.forEach((place) => {
+                const isShortlisted = itinerary.some(item => item.id === place.id);
+                const buttonColor = isShortlisted ? 'text-rose-500' : 'text-stone-400 hover:text-rose-500';
+                const heartIcon = isShortlisted ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+                
+                const card = document.createElement('div');
+                // Ensuring perfect square layout with photo directly positioned on top
+                card.className = "group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-stone-200/50 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col cursor-pointer";
+                card.setAttribute('onclick', `openModal(${place.id})`);
+
+                card.innerHTML = `
+                    <!-- Image Area cropped in Aspect Square layout -->
+                    <div class="relative aspect-square w-full overflow-hidden bg-stone-100">
+                        <img src="${place.image}" alt="${place.name}" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                             onerror="this.src='https://placehold.co/600x600/14532d/ffffff?text=${encodeURIComponent(place.name)}'" />
+                        <!-- Category Badge overlay -->
+                        <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-emerald-900 shadow-sm blur-backdrop">
+                            ${place.category === 'lakes' ? '<i class="fa-solid fa-water text-cyan-600 mr-1"></i> Lake' : 
+                              place.category === 'forests' ? '<i class="fa-solid fa-tree text-emerald-700 mr-1"></i> Forest/Valley' :
+                              place.category === 'adventure' ? '<i class="fa-solid fa-person-skiing text-amber-600 mr-1"></i> Adventure' :
+                              '<i class="fa-solid fa-landmark text-amber-800 mr-1"></i> Heritage'}
+                        </span>
+                        
+                        <!-- Shortlist overlay button -->
+                        <button onclick="event.stopPropagation(); toggleShortlist(${place.id})" 
+                                class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 text-stone-800 flex items-center justify-center hover:scale-110 transition duration-200 shadow-sm hover:shadow-md border border-stone-200/20"
+                                aria-label="Add to shortlist">
+                            <i class="${heartIcon} ${buttonColor} text-lg transition duration-200"></i>
+                        </button>
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        
+                        <!-- Title inside/below overlay on top of the image container to enforce square aesthetic -->
+                        <div class="absolute bottom-0 inset-x-0 p-5 text-white z-10">
+                            <span class="text-[10px] font-bold text-emerald-300 tracking-wider uppercase mb-1 block">${place.distance}</span>
+                            <h3 class="font-serif text-xl font-bold leading-tight drop-shadow-sm">${place.name}</h3>
+                            <p class="text-stone-200 text-xs mt-1 line-clamp-1 font-light opacity-90">${place.tagline}</p>
+                        </div>
+                    </div>
+
+                    <!-- Description Area (Compact info footer) -->
+                    <div class="p-4 bg-stone-50 flex-grow flex items-center justify-between border-t border-stone-100 text-xs text-stone-600">
+                        <span><i class="fa-solid fa-car mr-1 text-emerald-700"></i> ${place.vehicleType.split(' ')[0]}</span>
+                        <span class="text-emerald-800 font-bold group-hover:underline flex items-center gap-1">
+                            Explore Details <i class="fa-solid fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition duration-150"></i>
+                        </span>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+
+            updateBadgeCounts();
+        }
+
+        function filterPlaces() {
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const categoryQuery = document.getElementById('category-filter').value;
+
+            const filtered = swatDestinations.filter(place => {
+                const matchesSearch = place.name.toLowerCase().includes(searchQuery) || 
+                                      place.tagline.toLowerCase().includes(searchQuery) ||
+                                      place.description.toLowerCase().includes(searchQuery);
+                
+                const matchesCategory = categoryQuery === 'all' || place.category === categoryQuery;
+
+                return matchesSearch && matchesCategory;
+            });
+
+            renderPlaces(filtered);
+        }
+
+        // Reset searching controls
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('category-filter').value = 'all';
+            renderPlaces(swatDestinations);
+        }
+
+        function toggleShortlist(id) {
+            const place = swatDestinations.find(p => p.id === id);
+            if (!place) return;
+
+            const index = itinerary.findIndex(item => item.id === id);
+            
+            if (index > -1) {
+                // Remove
+                itinerary.splice(index, 1);
+                showToast(`Removed <strong>${place.name}</strong> from itinerary`, 'remove');
+            } else {
+                // Add
+                itinerary.push(place);
+                showToast(`Added <strong>${place.name}</strong> to your itinerary!`, 'add');
+            }
+
+            // Save to localStorage
+            localStorage.setItem('swat_itinerary', JSON.stringify(itinerary));
+            
+            // Re-render
+            filterPlaces();
+            renderItinerary();
+            updateModalAddBtnState(id);
+        }
+
+        // Update counts in header badge
+        function updateBadgeCounts() {
+            document.getElementById('shortlist-count').textContent = itinerary.length;
+        }
+
+        // Display beautiful toast banner
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIconBg = document.getElementById('toast-icon-bg');
+            
+            toastMsg.innerHTML = message;
+            
+            if (type === 'add') {
+                toastIconBg.className = "w-6 h-6 rounded-full flex items-center justify-center bg-emerald-600 text-white text-xs";
+                toastIconBg.innerHTML = '<i class="fa-solid fa-check"></i>';
+            } else if (type === 'remove') {
+                toastIconBg.className = "w-6 h-6 rounded-full flex items-center justify-center bg-amber-600 text-white text-xs";
+                toastIconBg.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+            } else {
+                toastIconBg.className = "w-6 h-6 rounded-full flex items-center justify-center bg-blue-600 text-white text-xs";
+                toastIconBg.innerHTML = '<i class="fa-solid fa-info"></i>';
+            }
+
+            // Show toast
+            toast.className = "fixed bottom-6 right-6 z-50 transform translate-y-0 opacity-100 transition-all duration-300 bg-stone-900 text-white py-3 px-5 rounded-2xl shadow-2xl flex items-center gap-3 border border-stone-800 text-sm font-medium";
+            
+            setTimeout(() => {
+                toast.className = "fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-stone-900 text-white py-3 px-5 rounded-2xl shadow-2xl flex items-center gap-3 border border-stone-800 text-sm font-medium";
+            }, 3000);
+        }
+
+        function openModal(id) {
+            const place = swatDestinations.find(p => p.id === id);
+            if (!place) return;
+
+            // Fill text fields
+            document.getElementById('modal-image').src = place.image;
+            document.getElementById('modal-image').onerror = function() {
+                this.src = 'https://placehold.co/1200x800/14532d/ffffff?text=' + encodeURIComponent(place.name);
+            };
+            document.getElementById('modal-title').textContent = place.name;
+            document.getElementById('modal-description').textContent = place.description;
+            document.getElementById('modal-road').innerHTML = `<strong>Road Connectivity:</strong> ${place.road}`;
+            document.getElementById('modal-beauty').innerHTML = `<strong>Forests, Lakes & Wonders:</strong> ${place.beauty}`;
+            document.getElementById('modal-location').innerHTML = `<strong>Location Overview:</strong> ${place.location}`;
+            
+            // Extra stats
+            document.getElementById('modal-time').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${place.distance.split('from')[0]}`;
+            document.getElementById('stat-altitude').textContent = place.altitude;
+            document.getElementById('stat-season').textContent = place.bestSeason;
+            document.getElementById('stat-vehicle').textContent = place.vehicleType;
+            document.getElementById('stat-hike').textContent = place.hiking;
+
+            // Set up badge color inside modal
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = place.category;
+            if (place.category === 'lakes') {
+                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase bg-cyan-700 tracking-wider";
+            } else if (place.category === 'forests') {
+                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase bg-emerald-700 tracking-wider";
+            } else if (place.category === 'adventure') {
+                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase bg-amber-600 tracking-wider";
+            } else {
+                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase bg-amber-800 tracking-wider";
+            }
+
+            // Action Button inside modal setup
+            updateModalAddBtnState(id);
+
+            // Un-hide modal body
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // stop page scrolling
+        }
+
+        // Close the details modal
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden'); // restore background scroll
+        }
+
+        // Update the style & state of the Add/Remove button in Details Modal
+        function updateModalAddBtnState(id) {
+            const btn = document.getElementById('modal-add-btn');
+            if (!btn) return;
+
+            const isShortlisted = itinerary.some(item => item.id === id);
+            
+            btn.onclick = () => {
+                toggleShortlist(id);
+            };
+
+            if (isShortlisted) {
+                btn.className = "w-full py-3.5 px-4 rounded-xl text-white font-semibold flex items-center justify-center gap-2 bg-stone-800 hover:bg-stone-900 transition duration-200 shadow-md";
+                btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Remove from Itinerary';
+            } else {
+                btn.className = "w-full py-3.5 px-4 rounded-xl text-white font-semibold flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 transition duration-200 shadow-md shadow-emerald-850/20";
+                btn.innerHTML = '<i class="fa-solid fa-heart"></i> Add to My Itinerary';
+            }
+        }
+
+        function renderItinerary() {
+            const container = document.getElementById('itinerary-list');
+            const emptyState = document.getElementById('empty-itinerary');
+            const contentState = document.getElementById('itinerary-content');
+            const totalStopsLabel = document.getElementById('itinerary-stops-count');
+
+            container.innerHTML = '';
+            totalStopsLabel.textContent = itinerary.length;
+
+            if (itinerary.length === 0) {
+                emptyState.classList.remove('hidden');
+                contentState.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            contentState.classList.remove('hidden');
+
+            itinerary.forEach((place, index) => {
+                const item = document.createElement('div');
+                item.className = "bg-stone-50 border border-stone-200/80 rounded-2xl p-5 relative flex flex-col justify-between group hover:border-emerald-600/30 transition duration-200 shadow-sm";
+                
+                item.innerHTML = `
+                    <div>
+                        <!-- Index Label Badge -->
+                        <span class="absolute top-4 right-4 bg-emerald-100 text-emerald-800 font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">
+                            ${index + 1}
+                        </span>
+
+                        <span class="text-[10px] uppercase font-bold text-emerald-700 tracking-widest block mb-1">
+                            Stop ${index + 1}
+                        </span>
+                        
+                        <h4 class="font-serif text-lg font-bold text-stone-900 group-hover:text-emerald-800 transition duration-150 pr-8">
+                            ${place.name}
+                        </h4>
+                        
+                        <p class="text-stone-500 text-xs mt-2 line-clamp-2 font-light">
+                            ${place.tagline}
+                        </p>
+
+                        <div class="mt-4 space-y-1.5 text-xs text-stone-600 bg-white/60 p-3 rounded-xl border border-stone-100">
+                            <p><strong><i class="fa-solid fa-location-dot text-emerald-700 mr-1.5"></i> Distance:</strong> ${place.distance}</p>
+                            <p><strong><i class="fa-solid fa-car text-emerald-700 mr-1.5"></i> Route:</strong> ${place.vehicleType}</p>
+                            <p class="line-clamp-1"><strong><i class="fa-solid fa-mountain text-emerald-700 mr-1.5"></i> Altitude:</strong> ${place.altitude}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+                        <button onclick="openModal(${place.id})" class="text-xs font-semibold text-emerald-800 hover:underline">
+                            View Travel Details
+                        </button>
+                        <button onclick="toggleShortlist(${place.id})" class="text-stone-400 hover:text-rose-500 p-1.5 text-xs flex items-center gap-1 transition">
+                            <i class="fa-solid fa-trash-can"></i> Remove
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(item);
+            });
+        }
+
+        // Clear entire planned tour
+        function clearItinerary() {
+            if (itinerary.length === 0) return;
+            itinerary = [];
+            localStorage.setItem('swat_itinerary', JSON.stringify(itinerary));
+            filterPlaces();
+            renderItinerary();
+            showToast('Cleared your complete travel plan.', 'remove');
+        }
+
+        // Copy plain text schedule to clipboard
+        function copyItinerary() {
+            if (itinerary.length === 0) return;
+
+            let planText = `=== MY SWAT VALLEY ADVENTURE TOUR ITINERARY ===\n`;
+            planText += `Planned Sights: ${itinerary.length}\n\n`;
+
+            itinerary.forEach((place, index) => {
+                planText += `${index + 1}. ${place.name.toUpperCase()}\n`;
+                planText += `   Tagline: ${place.tagline}\n`;
+                planText += `   Distance: ${place.distance}\n`;
+                planText += `   Altitude: ${place.altitude}\n`;
+                planText += `   Vehicles needed: ${place.vehicleType}\n`;
+                planText += `   Suggested hike: ${place.hiking}\n`;
+                planText += `   Quick Overview: ${place.description}\n\n`;
+            });
+
+            planText += `Generated beautiful travel guide via SwatExplore. Happy Traveling!`;
+
+            // Setup invisible textarea to copy
+            const textarea = document.createElement('textarea');
+            textarea.value = planText;
+            textarea.style.position = 'fixed'; 
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('Itinerary details copied to your clipboard!', 'info');
+                } else {
+                    showToast('Failed copying text.', 'remove');
+                }
+            } catch (err) {
+                showToast('Unable to copy. Please manually highlight details.', 'remove');
+            }
+
+            document.body.removeChild(textarea);
+        }
+
+        // Toggle Itinerary Section Scroll Target
+        function scrollToShortlist() {
+            const section = document.getElementById('itinerary-section');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Auto Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Keyboard close listener for modals (Esc key)
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Initialize state on screen load
+        window.onload = function() {
+            renderPlaces(swatDestinations);
+            renderItinerary();
+        };
+    </script>
+</body>
+</html>
